@@ -6,17 +6,6 @@ A 14-week, 6-person capstone project evaluating the security and privacy posture
 
 This repository contains all artifacts from a mobile web browser security research project conducted at St. John's University, New York. The project evaluated 20 Android web browsers using static analysis via MobSF, dynamic analysis via Burp Suite, and manual validation via JADX-GUI. Findings were mapped to OWASP Mobile Top 10 (M4, M5, M6, M8, M9, M10) and MASVS controls with CWE mapping.
 
-## Project Team
-
-| Member | Role | Email |
-|--------|------|-------|
-| Monique Crowther | Category #1: M10 Cryptography | mcrowther14@gmail.com |
-| Nathanael Dorsey | Category #3: M8 Misconfigurations | nathanaeldorsey@gmail.com |
-| Augustine Ibeh | Category #5: M4 Code Injection | amloibeh@gmail.com |
-| Joeal James | Team Captain / Category #4: M5 Network | joealjames@gmail.com |
-| Samuel Thamrin | Category #2: M6 Privacy | samuel.thamrin21@gmail.com |
-| Oscar Xu | Category #6: M9 Storage | oscarxu0326@gmail.com |
-
 ## Repository Structure
 
 ```

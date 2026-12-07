@@ -24,14 +24,14 @@ All 20 Android browser APKs were analyzed using the Mobile Security Framework (M
 
 Six OWASP Mobile Top 10 categories were analyzed:
 
-| Category | OWASP ID | Focus | Lead |
-|----------|----------|-------|------|
-| Category #1 | M10 | Insufficient Cryptography | Monique Crowther |
-| Category #2 | M6 | Inadequate Privacy Controls | Samuel Thamrin |
-| Category #3 | M8 | Security Misconfigurations | Nathanael Dorsey |
-| Category #4 | M5 | Insecure Communication | Joeal James |
-| Category #5 | M4 | Insufficient Input/Output Validation | Augustine Ibeh |
-| Category #6 | M9 | Insecure Data Storage | Oscar Xu |
+| Category | OWASP ID | Focus |
+|----------|----------|-------|
+| Category #1 | M10 | Insufficient Cryptography |
+| Category #2 | M6 | Inadequate Privacy Controls |
+| Category #3 | M8 | Security Misconfigurations |
+| Category #4 | M5 | Insecure Communication |
+| Category #5 | M4 | Insufficient Input/Output Validation |
+| Category #6 | M9 | Insecure Data Storage |
 
 ## False Positive Reduction
 
