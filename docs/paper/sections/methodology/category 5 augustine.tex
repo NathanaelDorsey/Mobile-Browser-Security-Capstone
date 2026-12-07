@@ -1,0 +1,15 @@
+Findings related to raw SQL queries or user-controlled code in WebView.  
+
+Security Risk: 
+
+Category M4: Insufficient Input/Output Validation refers to vulnerabilities that are exploited when apps fail to validate and sanitize data inputs properly. This common vulnerability in web applications is also seen and has detrimental impacts in mobile application environments. SQL Injection, Command Injection, and XSS attacks are some of the attacks an attacker might perform to gain unauthorized access, manipulate data, execute code, and, in extreme cases, compromise the entire backend system. 
+
+ 
+
+    CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') 
+
+    CWE-749: Exposed Dangerous Method or Function 
+
+    MASVS-CODE-4 
+
+After MobSF generated the reports, we filtered through the findings for: App uses SQLite Database and execute raw SQL query, and Insecure WebView Implementation. Execution of user controlled code in WebView is a critical Security Hole. We then traced these findings back to their source to confirm how the external input is being used, manually searching the Java/Smali code for SQLiteDatabase.execSQL() or rawQuery calls and their implementations. We also searched for APIs that combine external input with code execution, such as WebView.addJavascriptInterface() or enabling features like setAllowFileAccessFromFileURLs(true) without appropriate input filtering. 

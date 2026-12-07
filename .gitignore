@@ -1,0 +1,52 @@
+# .gitignore
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.lof
+*.lot
+*.bcf
+*.run.xml
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# PDF build output
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data (large files)
+data/raw/*.apk
+data/mobsf-reports/**/*.apk
+data/burp-captures/*.burp
+
+# Charts (binary images kept in repo)
+# data/charts/*.png
+# data/charts/*.jpg
+
+# Temporary
+*.tmp
+*.temp

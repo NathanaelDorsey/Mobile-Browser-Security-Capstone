@@ -1,0 +1,29 @@
+The analysis began with MobSF static analysis for all 20 mobile browsers to identify privacy-related issues, including improper handling of PII, dangerous permissions, embedded trackers, insecure storage, and network misconfigurations. The MobSF findings were then manually validated to reduce false positives and better contextualize the results.
+
+To supplement MobSF, JADX-GUI was used for manual code inspection. This involved reviewing package structures and identifying privacy-relevant APIs such as getLastKnownLocation, Settings.Secure, clipboard-related functions, and logging calls. Additionally, data-sharing mechanisms such as SharedPreferences, WebView storage, analytics SDKs, and third-party services were examined. Permissions identified during static analysis were compared against each application’s expected functionality and privacy disclosures to assess alignment with MASVS-PRIVACY requirements.
+
+Privacy Findings Across 20 Mobile Browsers
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{images/M6-Related issue Count per Browser.png}
+    \caption{M6 Related Issue Count per Browser}
+    \label{fig:M6_Findings_1}
+\end{figure}
+
+The following table summarizes the M6 privacy-related findings observed in all analyzed browsers, with an emphasis on trackers, clipboard access, IP disclosure, insecure storage, and critical permissions.
+
+Table: M6 – Inadequate Privacy Controls in 20 Mobile Browsers
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{images/M6 Privacy Weakness Categories Across Browsers.png}
+    \caption{M6 Privacy Weakness Categories Across Browsers}
+    \label{fig:M6_Findings_2}
+\end{figure}
+
+Among the 20 browsers analyzed, several consistent M6 privacy weaknesses were identified. Excessive permissions were the most common issue, with many browsers requesting access to cameras, microphones, location services, and external storage beyond what is necessary for basic web browsing. These permissions significantly increase the potential exposure of PII.
+
+Trackers and advertising identifiers were present in the majority of browsers, including some marketed as privacy-enhancing. The use of analytics SDKs and Ad ID permissions enables behavioral profiling and undermines user anonymity. Clipboard access, observed in multiple browsers, represents a particularly high-risk finding, as clipboard data can include passwords, authentication tokens, or sensitive personal information.
+
+Several browsers also allowed cleartext HTTP traffic, exposing IP addresses and browsing metadata to network-based attackers. Additionally, insecure storage practices, such as world-readable files, sensitive logging (CWE-532), and enabled application backups, increased the risk of unauthorized data extraction. Finally, many applications exposed exported activities, services, or content providers without proper access controls, enabling inter-app data leakage.
+
+The findings demonstrate that M6 – Inadequate Privacy Controls remains a widespread issue across mobile browsers, regardless of whether they are mainstream, security-branded, or privacy-focused. Even when encryption and sandboxing are present, weaknesses such as excessive permissions, trackers, clipboard exposure, and insecure storage undermine user privacy. These results highlight the need for stricter adherence to MASVS-PRIVACY, stronger permission minimization, improved transparency, and continuous security testing to ensure that PII is properly protected.

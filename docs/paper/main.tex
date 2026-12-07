@@ -1,0 +1,155 @@
+%%%%%%%%%%%%%%%%%%%% author.tex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% sample root file for your "contribution" to a proceedings volume
+%
+% Use this file as a template for your input.
+%
+%%%%%%%%%%%%%%%% Springer %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\documentclass{svproc}
+%
+% RECOMMENDED %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+
+% to typeset URLs, URIs, and DOIs
+\usepackage{url}
+\def\UrlFont{\rmfamily}
+\usepackage{graphicx}
+\usepackage{comment}
+\usepackage{hyperref}
+\usepackage{float}
+
+\begin{document}
+\mainmatter              % start of a contribution
+%
+\title{Evaluating Mobile Web Applications Security and Privacy}
+%Title can be edited accordingly
+
+\titlerunning{Evaluating Security and Privacy Of Mobile Web Browsers}  % abbreviated title (for running head)
+%                                     also used for the TOC unless
+%                                     \toctitle is used
+%
+\author{Monique Crowther, Nathanael Dorsey, Augustine Ibeh, Joeal James, Samuel Thamrin, Oscar Xu}
+\institute{\textit{St. John's University, New York, USA}}
+\authorrunning{M. Crowther, N. Dorsey, A. Ibeh, J. James, S. Thamrin, O. Xu} % abbreviated author list (for running head)
+%
+%%%% list of authors for the TOC (use if author list has to be modified)
+\tocauthor{alphabetical}
+%
+\maketitle{}            
+\begin{abstract}  %Captain - Joeal James (joealjames@gmail.com)
+\input{sections/abstract}
+
+\keywords{Android, web browsing, Chrome, static analysis}
+\end{abstract}
+%
+\section{Introduction} %Captain - Joeal James (joealjames@gmail.com)
+\input{sections/introduction}
+
+
+\section{Background + News} %Captain - Joeal James (joealjames@gmail.com)
+\input{sections/background + news}
+
+\section {Literature Review} %Captain - Oscar Xu (oscarxu0326@gmail.com, 3473318796)
+
+\input{sections/litreview/litreview-first}
+
+
+%\subsection{Android Mobile Web Browser Applications - The Pros and Cons} %captain - monique crowther (mcrowther14@gmail.com)
+
+
+%\subsection{Building Better Secured Mobile Web Browsers}
+
+ 
+
+%\subsection{Security Studies of Android Mobile Web Browser Apps} %Captain - Samuel Thamrin (samuel.thamrin21@gmail.com, 9296903898)
+
+
+
+%\subsection{Comparison of Literature and This Research} %Oscar Xu (oscarxu0326@gmail.com, 3473318796)
+
+
+\section{Methodology} %Captain - Nathanael Dorsey
+
+
+\label{methodology}
+\input{sections/methodology/initreview}
+
+\input{sections/methodology/prismapt1}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/Prisma.jpg}
+    \caption{Web Browser Mobile Application Systematic Selection Criteria}
+    \label{fig:prismadiagram}
+\end{figure}
+\input{sections/methodology/prismapt2}
+
+\input{sections/methodology/postprisma}
+
+\subsection{Category \#1: M10 – Insufficient Cryptography – CRYPTO-1} %monique; mcrowther14@gmail.com
+\input{sections/methodology/category 1 monique}
+
+\subsection{Category \#2: M6 – Inadequate Privacy Controls – PRIVACY-1\&2} %Samuel Thamrin; samuel.thamrin21@gmail.com
+\input{sections/methodology/category 2 samuel}
+
+\subsection{Category \#3: M8 – Security Misconfigurations – PLATFORM-1\&2} %Nathanael Dorsey; nathanaeldorsey@gmail.com
+\input{sections/methodology/category 3 nathanael}
+
+\subsection{Category \#4: M5 - Insecure Communication – NETWORK-1} %Joeal James; joealjames@gmail.com
+\input{sections/methodology/category 4 joeal}
+
+\subsection{Category \#5: M4 - Insufficient Input/Output Validation – CODE-4}  %Augustine Ibeh; amloibeh@gmail.com
+\input{sections/methodology/category 5 augustine}
+
+\subsection{Category \#6: M9 – Insecure Data Storage – STORAGE-1}  %Oscar Xu (oscarxu0326@gmail.com, 3473318796)
+\input{sections/methodology/category 6 oscar}
+
+\section{Findings/Discussion} %Augustine Ibeh; amloibeh@gmail.com
+
+\label{findings}
+
+In the subsequent sections, we will discuss our results for each of the reviewed security vulnerabilities that appeared in the MobSF scans.  You will see from the information which of the applications were considered to be problematic in terms of their security.
+
+\subsection{Category \#1: M10 – Insufficient Cryptography – CRYPTO-1} %monique; mcrowther14@gmail.com
+\input{sections/findings/cat1}
+
+\subsection{Category \#2: M6 – Inadequate Privacy Controls – PRIVACY-1\&2} %Samuel Thamrin; samuel.thamrin21@gmail.com
+\input{sections/findings/cat2}
+
+\subsection{Category \#3: M8 – Security Misconfigurations – PLATFORM-1\&2} %Nathanael Dorsey; nathanaeldorsey@gmail.com
+\input{sections/findings/cat3}
+
+\subsection{Category \#4: M5 - Insecure Communication – NETWORK-1} %Joeal James; joealjames@gmail.com
+\input{sections/findings/cat4}
+
+\subsection{Category \#5: M4 - Insufficient Input/Output Validation – CODE-4}  %Augustine Ibeh; amloibeh@gmail.com
+\input{sections/findings/cat5}
+
+\subsection{Category \#6: M9 – Insecure Data Storage – STORAGE-1}  %Oscar Xu (oscarxu0326@gmail.com, 3473318796)
+\input{sections/findings/cat6}
+
+
+
+\section{Limitations} %Captain - Joeal James (joealjames@gmail.com)
+\input{sections/limitations}
+
+\section{Conclusion} %Captain - Joeal James (joealjames@gmail.com)
+\input{sections/conclusion}
+
+%\bibliographystyle{plain}  % or any other style you prefer %Oscar Xu (oscarxu0326@gmail.com, 3473318796)
+
+%
+% ---- Bibliography ----
+%
+%\bibliographystyle{ieeetr}
+%\bibliography{references.bib}  % adjust if your .bib file has a 
+%\cite{Ayyagari_Lim_Hoxha_2019}
+
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{template/references}
+
+\end{document}
+

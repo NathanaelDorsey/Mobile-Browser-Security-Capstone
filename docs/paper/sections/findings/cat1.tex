@@ -1,0 +1,9 @@
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{images/M10_Findings2.png}
+    \caption{Insufficient Cryptography Findings}
+    \label{fig:M10_Findings}
+\end{figure}
+Across many of the applications analyzed, weak cryptographic implementations were identified, which introduce significant security risk. The use of outdated or insecure cryptographic algorithms can lead to data breaches, unauthorized decryption of sensitive information, and the potential exposure of user data. These weaknesses undermine the confidentiality guarantees that modern mobile applications are expected to provide.
+For instance, analysis of the Avast Secure Browser revealed the use of SHA-1 and MD5 hashing algorithms. Both algorithms are known to suffer from collision vulnerabilities, making them unsuitable for protecting sensitive data such as credentials or integrity checks. In another example, the Opera Web Browser was found to use CBC mode with PKCS5 padding, which is susceptible to padding oracle attacks if not implemented with proper safeguards. If exploited, this weakness could allow an attacker to infer plaintext values or compromise encrypted communications.
+These findings highlight the continued presence of legacy cryptographic practices in widely used applications and emphasize the need for stronger cryptographic standards, such as SHA-256 or higher and authenticated encryption modes. Without remediation, such weaknesses increase the likelihood of data exposure and reduce overall trust in the security of mobile web browsers. 

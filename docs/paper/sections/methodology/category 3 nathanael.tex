@@ -1,0 +1,17 @@
+Findings with Category: MANIFEST or mentions of WebView, Activity/Service/Receiver not Protected, Janus Vulnerability. 
+
+Security Risk: 
+
+Category M8: Security Misconfigurations encompasses vulnerabilities that arise when mobile apps have improper security settings, permissions, and controls, allowing for unauthorized access. Misconfigurations in web browsers can manifest as overly privileged permissions, misconfigured WebView components, exported activities or services, or debugging modes left enabled, among others. Proper platform hardening is essential for browsers, as they act as high-privilege gateways for network and user data. A misconfigured WebView could allow arbitrary code execution or data exfiltration through JavaScript interfaces. Misconfiguration mistakes easily looked over due to human error and lack of awareness, but should be actively defended against due to their severe impact. 
+
+ 
+
+    CWE-926: Improper Export of Android Application Components 
+
+    CWE-749: Exposed Dangerous Method or Function 
+
+    MASVS-PLATFORM-2 
+
+We performed static analysis using MobSF to find platform misconfigurations and insecure settings for each mobile browser. The outputted report provided us with a starting point, with initial activities and code blocks to explore. We then performed a manual manifest/code review, checking for android:debuggable="true" or WebView.setWebContentsDebuggingEnabled(true), as well as using ADBs (Android Debug Bridge) activity manager to verify if exposed activities can be accessed while unauthorized.  
+
+\textit{adb shell am start -n com.app.package/com.app.package.ExposedActivity }

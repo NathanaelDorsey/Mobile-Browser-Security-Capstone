@@ -1,0 +1,22 @@
+ The findings associated with insufficient input and output validation reveal one of the most familiar and threatening vulnerabilities in digital ecosystems, particularly mobile applications. The epicenter of this study shows that the lack of sanitation of input/output validation leads to unauthorized access, data tampering, full backend compromise, and application exposure to cross-site scripting (XSS). In other words, when inputs are not sanitized, they create space for at-tackers to inject malicious commands or SQL statements, enabling unauthorized access or manipulation of data. However, failing to sanitize the output can lead to the exposition of mobile applications to cross-site scripting. This enables the execution of malicious scripts in the user’s browser. A typical example of this risk is the Dolphin Browse case. The application became vulnerable to SQL injection (CWE-89) using the SQLite database without sanitizing the SQL queries. This creates an enabling digital environment for attackers to successfully bypass authentication, gain authorized access, manipulate, or extract classified or sensitive information.
+Another vulnerability one may encounter is unsecured java script input (CWE749). When associated with WebView implementations, vulnerabilities increase, allowing remote code execution. Hence, user privacy and security are further compromised. Based on the above findings, one can conclude that the solution to the problems ass
+The presence of execSQL and rawQuery often open the opportunity for executing SQL queries which contain user passed input. This however is not always the case since programmers can call the methods with hard coded string queries which the user does not interact with at all. In cases where the parameter contains an appended String, a user can type SQL queries into the text field of the application with an escape sequence followed by valid SQL which the program will interpret and execute. There are many false positives due to MobSF highlighting each time these methods are used regardless of context if it sees a String input. Eliminating false positives can be done by using alternative methods or stored procedures which do not have the SQL queries hard coded.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{images/APKs scanned in MobSF.png}
+    \caption{22 false positives using execSQL() with either hard coded SQL or locally defined variables.
+}
+    \label{fig:M4_Findings_1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{images/Picture1.png}
+    \caption{Insecure method calls in analyzed APK files}
+    \label{fig:M4_Findings_2}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{images/Graph 2.png}
+    \caption{False positives vs legitimate insecure method calls}
+    \label{fig:M4_Findings_3}
+\end{figure}

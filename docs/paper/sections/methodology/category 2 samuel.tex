@@ -1,0 +1,7 @@
+Findings with Category: TRACKERS or mentions of Clipboard, IP Address disclosure, and Critical Permissions (Hotspot findings). 
+
+Security Risk: 
+
+Category M6: Inadequate Privacy Controls focuses on ensuring that Personally Identifiable Information (PII) is protected. Some areas of mobile apps where PII is stored include the app's sandbox, the app, network communication with the app, the app's logs, and backups. PII refers to the literal data we are trying to protect. Although some areas may be harder to access than others, it is essential to implement robust privacy controls throughout the app and be transparent about data collection and usage.  
+
+We start by using MobSF to identify instances of improper PII handling, privacy-related permissions, and third-party SDK integrations. We then manually reviewed the flagged code segments, comparing found permissions against stated permissions in the privacy statement, as well as the application's core function. JADX-GUI was used to supplement the results from MobSF. We examined the package structure, looking for privacy-related functions and APIs, such as getLastKnownLocation and Settings.Secure, and data-sharing mechanisms like SharedPreferences, analytics trackers, or web data stores. 

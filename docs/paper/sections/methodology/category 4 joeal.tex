@@ -1,0 +1,11 @@
+Findings with Category: NETWORK 
+
+Category M5: Insecure Communication encompasses all aspects of the application where data is being moved insecurely. Mobile web browsers, in particular, are expected to process large volumes of network traffic, often serving as agents for user communications, content retrieval, and web-based services. Apps should establish secure connections under any circumstances, using up-to-date protocols and configuration settings. Lack of proper transmission of sensitive data allows attackers monitoring the network to intercept, read, and modify transmitted data, compromising credentials, session tokens, or other PII (data integrity, data confidentiality, and origin integrity).  
+
+    CWE-319: Cleartext Transmission of Sensitive Information 
+
+    CWE-295: Improper Certificate Validation 
+
+    MASVS-NETWORK-1 
+
+We used MobSF to identify signs of insecure API endpoints, missing HTTPS enforcement, and potential certificate validation issues. These issues were given the type "NETWORK". To further review these findings, Burp Suite Proxy was used to intercept app traffic during runtime to confirm whether sensitive data is sent in clear text or through insecure endpoints. We then used JADX-GUI to validate findings related to SSL pinning and certificate handling. By converting the APKs into readable Java source code we targeted the functions HostnameVerifier, SSLSocketFactory, and TrustManager. The collected data was then categorized into binary indicators (secure/insecure communication). 

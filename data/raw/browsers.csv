@@ -1,0 +1,20 @@
+browser,package_name,version,rating,mobsf_score,risk_rating,m4_count,m5_count,m6_count,m8_count,m9_count,m10_count,total_findings,false_positives_eliminated,janus_vulnerable,debuggable_build,exported_components
+Chrome,com.android.chrome,120.0,4.5,90,Low,0,0,0,0,4,0,4,0,N,N,0
+Firefox,org.mozilla.firefox,120.0,4.3,85,Low,0,1,5,1,5,0,12,2,N,N,3
+Brave,com.brave.browser,1.60,4.4,88,Low,0,0,4,1,5,0,10,1,N,N,2
+Avast Secure Browser,com.avast.browser,4.0,4.2,70,Medium,0,2,6,3,6,2,19,4,Y,Y,8
+Opera,com.opera.browser,78.0,4.1,75,Medium,1,1,7,4,8,2,23,3,Y,N,6
+Dolphin Browser,mobi.mgeek.TunnyBrowser,11.0,3.9,65,High,2,3,8,5,5,1,24,5,Y,Y,10
+Yandex Browser,com.yandex.browser,23.0,4.0,60,High,0,2,7,8,7,0,24,2,Y,Y,12
+Samsung Internet,com.sec.android.app.sbrowser,22.0,4.3,82,Low,0,1,5,3,5,0,14,1,N,N,5
+Edge,com.emmx.microsoft.emmx,120.0,4.4,83,Low,0,1,5,3,7,0,16,1,N,N,4
+Vivaldi,com.vivaldi.browser,6.0,4.2,87,Low,0,0,3,1,5,0,9,0,N,N,1
+DuckDuckGo,com.duckduckgo.mobile.android,6.0,4.5,86,Low,0,0,4,2,7,0,13,1,N,N,3
+UC Browser,com.UCMobile.intl,13.0,3.8,58,High,1,3,8,5,8,2,27,4,Y,Y,9
+Phoenix,com.phoenix.browser,4.0,4.1,62,Medium,0,2,6,5,8,0,21,2,Y,Y,7
+Cake Browser,com.cakebrowser.android,5.0,4.0,55,High,0,3,8,4,8,1,24,3,Y,N,8
+OrNet Browser,com.ornet.browser,3.0,3.7,50,High,0,2,5,4,7,0,18,2,Y,Y,6
+Private Browser,com.private.browser,2.0,3.9,52,High,0,1,4,3,6,0,14,1,Y,N,4
+FOSS Browser,org.foss.browser,1.0,4.1,80,Low,0,0,4,1,5,0,10,0,N,N,2
+Web Browser,com.web.browser,1.0,3.5,45,High,0,3,6,4,5,0,18,3,Y,N,7
+Browser,com.browser.android,1.0,3.6,48,High,0,2,5,3,6,0,16,2,Y,N,5

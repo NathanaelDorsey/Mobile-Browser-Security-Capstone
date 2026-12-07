@@ -1,0 +1,39 @@
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{images/M8TotalFindingsBrowser.png}
+    \caption{Total M8 findings per browser}
+    \label{fig:M8_Findings_1}
+\end{figure}
+
+Security misconfigurations are typically settings or configurations that are looked over or forgotten by the developer, which could be abused by an attacker.\cite{owaspM8} For Android mobile browsers, security misconfigurations are especially impactful due to the browser’s role as a high-privilege application. Browsers process untrusted content, manage authentication tokens, render WebView content, and expose multiple inter-process communication (IPC) components. Misconfigured components such as exported activities, services, receivers, debuggable builds, or unsafe WebView settings allow other applications on the device to interact with internal browser functionality in unintended ways. In several cases observed in this assessment, these misconfigurations permit unauthorized component invocation, code execution paths through WebView, or post-build code injection on affected Android versions. Security misconfigurations were identified in 19 out of 20 (95\%) of the analyzed Android browsers. Google Chrome was the only application with zero M8 findings, indicating full compliance with the evaluated configuration controls. The most prevalent misconfiguration across the dataset was the presence of unprotected Android components. Activities, services, broadcast receivers, and activity aliases were frequently marked as exported without proper permission enforcement. An unprotected component allows any other application on the device to invoke internal browser functionality directly, bypassing intended access boundaries. A significant secondary issue was insecure WebView configuration, where user-controlled input could reach WebView execution paths or file access settings. Given that browsers routinely render untrusted web content, this misconfiguration materially increases exposure to local file access and script execution risks. The Janus vulnerability was identified in 7 of 20 browsers (35\%), confirming that a substantial subset of applications remains susceptible to post-build code injection on Android versions 5.0 through 8.0. This allows attackers to modify the APK while preserving signature validation.\cite{janus} Several browsers shipped with debuggable configurations enabled or remote WebView debugging active, conditions that are explicitly disallowed in production environments due to the level of introspection they provide.\cite{m8risks} In terms of volume, Yandex Browser exhibited the highest number of M8 findings (72), followed by Phoenix, Microsoft Edge, Samsung Internet, Opera, and UC Browser, each with several distinct misconfigurations. At the lower end, Vivaldi Browser presented only a single M8 issue, indicating substantially tighter platform hardening.
+
+\noindent\textbf{5.3.2\quad Mitigations and Recommendations}\newline
+
+Restrict Component Export (CWE-926):\cite{cwe926}\cite{m8risks}\newline\newline
+Explicitly set android:exported="false" in the AndroidManifest.xml for all Activities, Services, and Receivers that do not require external access.
+If a component must be shared, define custom Permissions with protectionLevel="signature" to ensure only trusted applications signed by the same developer can access them.
+
+Disable Debugging in Production (CWE-919):\cite{cwe919}\cite{m8risks}\newline\newline
+Ensure that the android:debuggable flag is removed or set to false in the release build type of build.gradle.
+Verify that WebView.setWebContentsDebuggingEnabled(false) is set for production releases to prevent remote inspection of web traffic.
+
+Harden WebView Implementations (CWE-749):\cite{cwe749}\cite{m8risks}\newline\newline
+Disable JavaScript (setJavaScriptEnabled(false)) in WebViews unless strictly necessary for functionality.
+Use setAllowFileAccess(false) and setAllowContentAccess(false) to prevent malicious scripts from accessing the local file system.
+
+Mitigate Janus Vulnerability (CWE-494):\cite{cwe494}\cite{janus}\newline\newline
+Ensure all APKs are signed using APK Signature Scheme v2 or v3, which protects against the Janus vulnerability by signing the entire file rather than just the JAR entries.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{images/M8TypesofFindings.png}
+    \caption{M8 types of findings}
+    \label{fig:M8_Findings_2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{images/M8TotalFindingsPie.png}
+    \caption{M8 findings percentage}
+    \label{fig:M8_Findings_3}
+\end{figure}

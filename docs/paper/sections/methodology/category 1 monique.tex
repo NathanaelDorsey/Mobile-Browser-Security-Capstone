@@ -1,0 +1,13 @@
+Findings with Category: CERTIFICATE or mentions of ECB/CBC mode, Weak Hash (SHA-1, MD5), Insecure Random Number Generator in CODE. 
+
+Security Risk: 
+
+Category M10: Insufficient Cryptography refers to a vulnerability in a cryptographic method that is intended to protect sensitive data. Browsers are particularly susceptible to cryptographic misconfigurations because they manage both locally stored information and encrypted web sessions. Using weak or outdated cryptographic primitives allows an attacker to decrypt sensitive data stored or transmitted by the app with minimal effort. Some risks include password hashing collisions (with MD5/SHA-1) and predictable encryption keys (with insecure Random Number Generators, or RNGs). The use of modes like ECB is critically weak as it does not obscure patterns in the data. 
+
+    CWE-327: Use of a Broken or Risky Cryptographic Algorithm 
+
+    CWE-328: Use of Weak Hash 
+
+    MASVS-CRYPTO-1 
+
+MobSF was used to perform static analysis of each APK package, focusing on classes and libraries related to encryption, hashing, and key generation. Any findings related to insufficient cryptography, such as MD5, SHA-1, DES, and weak cipher modes like ECB, are listed under the "CODE" category. The detected findings were then manually validated using JADX-GUI, ensuring that the detected algorithm implementations were not used for sensitive operations, such as password hashing or cookie encryption. Additionally, JADX-GUI was used to check for functions related to Cipher.getInstance(), MessageDigest, and SecureRandom. 

@@ -1,0 +1,15 @@
+Findings mentioning World Readable/Writable, External Storage, SQLite/Raw SQL, Temp File, or Logging in CODE. 
+
+Security Risk: 
+
+Category M9: Insecure Data Storage maps the dangers that can arise when applications fail to secure the data at rest. For mobile browsers, this can include saved passwords, session tokens, cookies, browsing history, autofill data, and cached web content. Browsers often save these artifacts for convenience and performance, leaving significant privacy and security risks if left weakened. Attackers can then leverage these weaknesses to perform attacks ranging from direct data extraction to the interception of sensitive information.  
+
+  
+
+    CWE-922: Insecure Storage of Sensitive Information 
+
+    CWE-312: Cleartext Storage of Sensitive Information 
+
+    MASVS-STORAGE-1 
+
+Static analysis was conducted using MobSF to identify insecure local data storage practices within the mobile browsers. MobSF inspected the application manifests, file access permissions, and potential hardcoded credentials. Findings under this domain were categorized as “CODE.” To validate these results, we used MobSF’s integrated code viewer and, when needed, JADX-GUI. Using keywords like "API\_KEY", "SECRET", etc., we scanned the Java/Smali code for hardcoded secrets and also checked for unencrypted storage in SharedPreferences, SQLite, files, and logs. 
