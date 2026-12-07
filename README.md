@@ -101,7 +101,7 @@ This produces `docs/paper/main.pdf` (34 pages, IEEE/Springer style).
 
 ### Required LaTeX packages
 
-- `texlive-full` (or equivalent) for `pdflatex`, `bibtex`
+- `texlive-base` `texlive-latex-base` `texlive-latex-recommended` `texlive-latex-extra` `texlive-bibtex-extra` for `pdflatex`, `bibtex`
 - `svproc.cls` — included in `docs/paper/`
 - `references.bib` — 40 references, included in `docs/paper/`
 
