@@ -87,10 +87,24 @@ Mobile-Browser-Security-Capstone/
 
 The paper is written in LaTeX using the Springer `svproc` class. A compiled PDF is committed to `docs/paper/main.pdf` for easy viewing on GitHub.
 
-### Compile locally (in a distrobox)
+### Compile locally
+
+From the repository root:
 
 ```bash
-distrobox enter llmwiki-build -- bash -c "
+cd docs/paper
+pdflatex -interaction=nonstopmode main.tex
+bibtex main.aux
+pdflatex -interaction=nonstopmode main.tex
+pdflatex -interaction=nonstopmode main.tex
+```
+
+This produces `docs/paper/main.pdf` (34 pages, IEEE/Springer style).
+
+**On Bazzite/Kinoite in a distrobox** (optional):
+
+```bash
+distrobox enter <box-name> -- bash -c "
 cd /run/host/var/home/viper/Mobile-Browser-Security-Capstone/docs/paper
 pdflatex -interaction=nonstopmode main.tex
 bibtex main.aux
@@ -98,8 +112,6 @@ pdflatex -interaction=nonstopmode main.tex
 pdflatex -interaction=nonstopmode main.tex
 "
 ```
-
-This produces `docs/paper/main.pdf` (34 pages, IEEE/Springer style).
 
 ### Required LaTeX packages
 
