@@ -85,23 +85,35 @@ Mobile-Browser-Security-Capstone/
 
 ## Building the Paper
 
-The paper is written in LaTeX using the Springer `svproc` class. A compiled PDF can be committed to `docs/paper/main.pdf` for easy viewing on GitHub.
+The paper is written in LaTeX using the Springer `svproc` class. A compiled PDF is committed to `docs/paper/main.pdf` for easy viewing on GitHub.
 
-### Compile locally
+### Compile locally (in a distrobox)
 
 ```bash
-cd docs/paper
-pdflatex main.tex
+distrobox enter llmwiki-build -- bash -c "
+cd /run/host/var/home/viper/Mobile-Browser-Security-Capstone/docs/paper
+pdflatex -interaction=nonstopmode main.tex
 bibtex main.aux
-pdflatex main.tex
-pdflatex main.tex
+pdflatex -interaction=nonstopmode main.tex
+pdflatex -interaction=nonstopmode main.tex
+"
 ```
 
 This produces `docs/paper/main.pdf` (34 pages, IEEE/Springer style).
 
 ### Required LaTeX packages
 
-- `texlive-base` `texlive-latex-base` `texlive-latex-recommended` `texlive-latex-extra` `texlive-bibtex-extra` for `pdflatex`, `bibtex`
+Install in your distrobox:
+
+```bash
+sudo apt-get install -y \
+  texlive-base \
+  texlive-latex-base \
+  texlive-latex-recommended \
+  texlive-latex-extra \
+  texlive-bibtex-extra
+```
+
 - `svproc.cls` — included in `docs/paper/`
 - `references.bib` — 40 references, included in `docs/paper/`
 
