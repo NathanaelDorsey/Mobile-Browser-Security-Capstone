@@ -96,7 +96,9 @@ Mobile-Browser-Security-Capstone/
 
 ## Building the Paper
 
-The paper is written in LaTeX using the Springer `svproc` class:
+The paper is written in LaTeX using the Springer `svproc` class. A compiled PDF can be committed to `docs/paper/main.pdf` for easy viewing on GitHub.
+
+### Compile locally
 
 ```bash
 cd docs/paper
@@ -105,6 +107,14 @@ bibtex main.aux
 pdflatex main.tex
 pdflatex main.tex
 ```
+
+This produces `docs/paper/main.pdf` (34 pages, IEEE/Springer style).
+
+### Required LaTeX packages
+
+- `texlive-full` (or equivalent) for `pdflatex`, `bibtex`
+- `svproc.cls` — included in `docs/paper/`
+- `references.bib` — 40 references, included in `docs/paper/`
 
 ## License
 

@@ -15,8 +15,9 @@
 *.fdb_latexmk
 *.fls
 
-# PDF build output
+# PDF build output (except compiled paper in docs/paper)
 *.pdf
+!docs/paper/main.pdf
 
 # Python
 __pycache__/
